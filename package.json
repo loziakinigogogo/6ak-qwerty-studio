@@ -1,0 +1,35 @@
+{
+  "name": "qwerty-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first gentle typing practice app with SQLite dictionary management and keystroke heatmap analytics",
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c cyan,green \"npm:server\" \"npm:client\"",
+    "server": "node --watch server/index.mjs",
+    "client": "vite",
+    "build": "tsc --noEmit && vite build",
+    "start": "node server/index.mjs",
+    "dict:validate": "node scripts/dict-cli.mjs validate",
+    "dict:import": "node scripts/dict-cli.mjs import",
+    "dict:export": "node scripts/dict-cli.mjs export",
+    "dict:list": "node scripts/dict-cli.mjs list",
+    "dict:extract": "node scripts/extract-vocab.mjs",
+    "dict:audit": "node scripts/audit-vocab.mjs"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}
